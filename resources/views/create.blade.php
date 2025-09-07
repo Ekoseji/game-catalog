@@ -4,7 +4,7 @@
     <div class="form">
         <h1 class="text-2xl font-bold mb-6">Добавить проект</h1>
 
-        <form action="{{ route('game.add') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('game.add') }}" method="POST" enctype="multipart/form-data" onsubmit="this.querySelector('button[type=submit]').disabled=true">
             @csrf
             @if (session('success'))
                 <div class="bg-green-200 text-green-800 p-2 rounded mb-4">
