@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
-    @auth('admin')
+    @admin
         <div class="w-11/12">
             <a href="{{ route('game.create') }}"
                class="bg-blue-600 text-white px-4 mx-4 py-2 rounded hover:bg-blue-700 transition">
                 Новый шаблон проекта
             </a>
         </div>
-    @endauth
+    @endadmin
     <div class="catalog">
         @foreach($projects as $project)
             <x-project

@@ -64,7 +64,7 @@
             </div>
 
             <button type="submit" class="btn-submit">Сохранить изменения</button>
-            <a href="{{ route('admin.index') }}" class="btn-cancel">Отмена</a>
+            <a href="{{ route('games.index') }}" class="btn-cancel">Отмена</a>
         </form>
     </div>
 

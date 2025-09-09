@@ -17,7 +17,7 @@
         <div class="text-blue-600 font-semibold">{{ $cost }} ₽</div>
     </a>
 
-    @auth('admin')
+    @admin
         <div class="card-buttons">
             <!-- Редактирование -->
             <a href="{{ route('game.edit', $id) }}" class="button edit-btn">✏️</a>
@@ -28,7 +28,7 @@
                 <button type="submit" class="button delete-btn">🗑️</button>
             </form>
         </div>
-    @endauth
+    @endadmin
 </article>
 
 <style>
