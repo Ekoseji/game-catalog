@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProjectRequest;
+use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
 use Illuminate\Http\Request;
 
@@ -25,19 +27,9 @@ class ProjectController extends Controller
         return view('create');
     }
 
-    public function store(Request $request)
+    public function store(StoreProjectRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'cost' => 'required|numeric',
-            'description' => 'required|string',
-            'image1' => 'required|image|mimes:jpg,jpeg,png|max:2048',
-            'image2' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'image3' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'image4' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-        ]);
-
-        $data = $validated;
+        $data = $request->validated();
 
         // Сохраняем файлы в storage/app/public/projects
         foreach (['image1','image2','image3','image4'] as $img) {
@@ -48,22 +40,12 @@ class ProjectController extends Controller
 
         Project::create($data);
 
-        return redirect()->route('admin.index')->with('success', 'Проект добавлен!');
+        return redirect()->route('games.index')->with('success', 'Проект добавлен!');
     }
 
-    public function update(Request $request, Project $project)
+    public function update(UpdateProjectRequest $request, Project $project)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'cost' => 'required|numeric',
-            'description' => 'nullable|string',
-            'image1' => 'nullable|image|mimes:jpg,jpeg,png',
-            'image2' => 'nullable|image|mimes:jpg,jpeg,png',
-            'image3' => 'nullable|image|mimes:jpg,jpeg,png',
-            'image4' => 'nullable|image|mimes:jpg,jpeg,png',
-        ]);
-
-        $data = $validated;
+        $data = $request->validated();
 
         foreach (['image1','image2','image3','image4'] as $img) {
             if ($request->hasFile($img)) {
